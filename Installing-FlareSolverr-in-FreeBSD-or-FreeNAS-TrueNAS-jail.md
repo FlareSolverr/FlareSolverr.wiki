@@ -1,5 +1,7 @@
 Here are the instructions in order to get **FlareSolverr** configured and running at boot in a **FreeBSD** system or in a **FreeNAS**/**TrueNAS** jail (which is my case, by the way).
 
+> This works only for version 2.1.0.
+
 This was made in a TrueNAS Core 12.0-U7 which uses 12.2-RELEASE-p11 as base.
 
 > All instructions consider that you will be using the **root** user to execute the commands and to run **FlareSolver**. If you want or need to use a regular user, adapt the instructions accordingly.
@@ -91,7 +93,7 @@ pkg install npm-node14 chromium
 > 
 > 3) **setenv** is a CShell command; adapt if you're using another shell
 >
-> 4) I confess that I don't understand yet why the double installation of puppeteer is necessary; I guess that this a bug or something. I'll update this guide when I find the reason (I hope...)
+> 4) I confess that I don't understand yet why the double installation of puppeteer is necessary; I guess that this is a bug or something. I'll update this guide when I find the reason (I hope...)
 
 
 Execute the following commands to install FlareSolverr:
