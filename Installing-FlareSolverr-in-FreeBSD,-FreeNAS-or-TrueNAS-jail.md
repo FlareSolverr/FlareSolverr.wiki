@@ -65,7 +65,7 @@ unzip master.zip
 Once you have the FlareSolverr source code downloaded through Git or Zip in /usr/local/share/FlareSolverr, the next step is to download the necessary packages.
 
 ### 4.1 Load Kernel module
-Load kernel module required by linux compatibility package (probably just linux64 is required but is not my case and I did test). If you do please confirm.
+Load kernel module required by Linux compatibility package (probably just linux64 is required but is not my case and I did test). If you do please confirm.
 
 ```
 #to load kernels module now
@@ -117,10 +117,10 @@ python3 build_package.py
 cd ..
 ```
 
-## 7. Doing somes particulars things to make it work!
+## 7. Doing some particular things to make it work!
 
 ### 7.1. Special folders
-Thoses things are requireds because the program ask for access to particular folder.
+Those things are required because the program ask for access to particular folder.
 
 ```
 mkdir /app
@@ -136,7 +136,7 @@ chmod 777 /app/chromedriver.exe
 ```
 
 ### 7.3. Linux compatibility
-Thoses things ar required for linux compatibility.
+Those things are required for Linux compatibility.
 
 ```
 rm -rf ./dist/flaresolverr/chrome/*
@@ -152,8 +152,8 @@ brandelf -t Linux ./dist/flaresolverr/*.so.*
 brandelf ./dist/flaresolverr/*.so.*
 
 
-# seams to be a a bug of the linux compatibility package installed earlier the file did not exist, created the file with
-# a simlink with a existing simlink in the hope it will be easier to find than the real file
+# seems to be a a bug of the Linux compatibility package installed earlier the file did not exist, created the file with
+# a symlink with a existing symlink in the hope it will be easier to find than the real file
 
 ln -s /compat/linux/usr/lib64/libc.so.6 /compat/linux/usr/lib64/libc.so.7
 ```
@@ -178,7 +178,7 @@ touch /usr/local/etc/rc.d/flaresolverr
 chmod 755 /usr/local/etc/rc.d/flaresolverr
 ```
 
-edit the file with your prefered text editor
+edit the file with your preferred text editor
 ```
 #!/bin/sh
 #
@@ -270,7 +270,7 @@ ex:
 sysrc flaresolverr_PORT="80"
 ````
 
-Now you should be able to start the deamon and enjoye!
+Now you should be able to start the deamon and enjoy!
 
 ```
 service flaresolverr start
