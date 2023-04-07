@@ -139,17 +139,17 @@ chmod 777 /app/chromedriver.exe
 Those things are required for Linux compatibility.
 
 ```
-rm -rf ./dist/flaresolverr/chrome/*
-cp /usr/local/bin/chrome ./dist/flaresolverr/chrome/chrome
+rm -rf ./dist/package/flaresolverr/chrome/*
+cp /usr/local/bin/chrome ./dist/package/flaresolverr/chrome/chrome
 
 #showing the ELF mark on the file
-brandelf ./dist/flaresolverr/*.so.*
+brandelf ./dist/package/flaresolverr/*.so.*
 
 #change the ELF mark on the file (if is not 'Linux')
-brandelf -t Linux ./dist/flaresolverr/*.so.*
+brandelf -t Linux ./dist/package/flaresolverr/*.so.*
 
 #showing the result of the change
-brandelf ./dist/flaresolverr/*.so.*
+brandelf ./dist/package/flaresolverr/*.so.*
 
 
 # seems to be a a bug of the Linux compatibility package installed earlier the file did not exist, created the file with
@@ -165,7 +165,7 @@ pw useradd flaresolverr -s /usr/sbin/nologin
 
 ## 9. Moving folder and changing owner and permission
 ```
-mv ./dist/flaresolverr /usr/local/share/flaresolverr
+mv ./dist/package/flaresolverr /usr/local/share/flaresolverr
 chown -R flaresolverr:flaresolverr /usr/local/share/flaresolverr
 chmod -R 770 /usr/local/share/flaresolverr
 ```
