@@ -8,6 +8,8 @@
 
 * FlareSolverr should be running on the same device and using the same IP as the app making the request.
 
+* If using Docker and Jackett/Prowlarr, then both FlareSolverr and Jackett/Prowlarr should be running on Docker.
+
 * Disable/remove any `proxy` or `VPN` for FlareSolverr and the source of the requests (e.g. Jackett).
 
 * If using Docker:
