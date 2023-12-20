@@ -4,4 +4,4 @@ Featured articles:
 * [Troubleshooting](https://github.com/FlareSolverr/FlareSolverr/wiki/Troubleshooting)
 * [How to enable debug and html trace](https://github.com/FlareSolverr/FlareSolverr/wiki/How-to-enable-debug-and-html-trace)
 * [Installing FlareSolverr in FreeBSD, FreeNAS or TrueNAS jail](https://github.com/FlareSolverr/FlareSolverr/wiki/Installing-FlareSolverr-in-FreeBSD,-FreeNAS-or-TrueNAS-jail)
-
+* [Why cant FlareSolverr solve reCaptcha?](https://github.com/FlareSolverr/FlareSolverr/wiki/Why-cant-FlareSolverr-solve-reCaptcha%3F)
