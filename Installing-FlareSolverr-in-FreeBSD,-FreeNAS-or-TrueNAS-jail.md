@@ -1,12 +1,6 @@
-Here are the instructions in order to get **FlareSolverr** configured and running at boot in a **FreeBSD** system or in a **FreeBSD** jail.
-
-> This was made in freebsd 13.1-RELEASE-p6 in jail.
-
-> All instructions consider that you will be using the **root** user to execute the commands and flaresover will run **flaresolver** with flaresolver user. Some caveat from the script for to do some **particular** things.
-
-I'll not enter in details about creation of jails.
-But this should work to on the FreeBSD host OS.
-
+These are instructions in order to get **FlareSolverr** configured and running at boot in a **FreeBSD** system or in a **FreeBSD** jail.
+- This tutorial was most recently used to install on a `FreeBSD 13.2-RELEASE-p9` jail in TrueNAS. 
+- All instructions consider that you will be using the **root** user to execute the commands and FlareSolverr will run with the flaresolverr user.
 
 ## 1. Check if you need to set your date/time
 
@@ -27,7 +21,6 @@ pkg upgrade
 ## 3. Get FlareSolverr
 
 Here you have the option to use **Git** or download the sources directly. It doesn't matter what you choose, the final product will be the same. 
-
 The advantage of the **Git** way is that it is easier to keep **FlareSolverr** updated.
 
 So, follow 3.1 or 3.2, as you wish.
@@ -40,13 +33,13 @@ Install the git-tiny package:
 pkg install git-tiny
 ```
 
-Then go to /usr/local/share folder and clone the repository:
+Then go to /tmp/ and clone the repository:
 ```
 cd /tmp/
 git clone https://github.com/FlareSolverr/FlareSolverr.git
 ```
 
-### 3.2 Using Zip
+### 3.2 Using Zip (Skip if you've already used GIT)
 
 Go to the [**FlareSolverr** Github page](https://github.com/FlareSolverr/FlareSolverr), click on **Code**, then right-click on "**Download ZIP**" and then choose "**Copy link address**":
 
@@ -61,11 +54,11 @@ unzip master.zip
 ```
 
 ## 4. Installing the necessary packages and load necessary kernel module
-
-Once you have the FlareSolverr source code downloaded through Git or Zip in /usr/local/share/FlareSolverr, the next step is to download the necessary packages.
+- Once you have the FlareSolverr source code downloaded through Git or Zip in /tmp/FlareSolverr, the next step is to download the necessary packages.
 
 ### 4.1 Load Kernel module
-Load kernel module required by Linux compatibility package (probably just linux64 is required but is not my case and I did test). If you do please confirm.
+- Load the kernel module required by the Linux compatibility package (linux64 is probably all that's required but in my scenario I needed both linux and linux64)
+- Make sure to perform these commands outside of the TrueNAS Jail as kldload cannot be called from within a jail. The jail has access to the same kernels that primary system has access to, thus this command **must be run from a shell directly within your TrueNAS System**.
 
 ```
 #to load kernels module now
@@ -103,7 +96,7 @@ source /tmp/venv/bin/activate.csh
 
 ### 5.3. Installing requirements
 ```
-cd /tmp/FlareSolverr-master
+cd /tmp/FlareSolverr/
 pip install pyinstaller
 pip install -r requirements.txt
 pip install -r test-requirements.txt
@@ -123,6 +116,8 @@ cd ..
 Those things are required because the program ask for access to particular folder.
 
 ```
+mkdir /home/flaresolverr
+chmod 777 /home/flaresolverr
 mkdir /app
 chmod 777 /app
 mkdir /.undetected_chromedriver
@@ -139,22 +134,9 @@ chmod 777 /app/chromedriver.exe
 Those things are required for Linux compatibility.
 
 ```
-rm -rf ./dist/package/flaresolverr/chrome/*
-cp /usr/local/bin/chrome ./dist/package/flaresolverr/chrome/chrome
-
-#showing the ELF mark on the file
-brandelf ./dist/package/flaresolverr/*.so.*
-
-#change the ELF mark on the file (if is not 'Linux')
-brandelf -t Linux ./dist/package/flaresolverr/*.so.*
-
-#showing the result of the change
-brandelf ./dist/package/flaresolverr/*.so.*
-
-
-# seems to be a a bug of the Linux compatibility package installed earlier the file did not exist, created the file with
-# a symlink with a existing symlink in the hope it will be easier to find than the real file
-
+cp /usr/local/bin/chrome ./dist/package/flaresolverr/_internal/chrome/chrome
+# There may be a bug with the Linux compatibility package installed earlier.
+# The libc.so.7 file did not exist so we create the file with a symlink from an existing file.
 ln -s /compat/linux/usr/lib64/libc.so.6 /compat/linux/usr/lib64/libc.so.7
 ```
 
@@ -251,9 +233,10 @@ run_rc_command "$1"
 
 ```
 
-## 11. Clean no more usefull files and folders
+## 11. Clean up old residual files and folders
+Before running these commands make sure to cancel out of the Python venv. 
 rm -rf /tmp/venv
-rm -rf /tmp/FlareSolverr-master
+rm -rf /tmp/FlareSolverr
 rm -rf /tmp/build
 rm -rf /tmp/master.zip
 
@@ -270,7 +253,7 @@ ex:
 sysrc flaresolverr_PORT="80"
 ````
 
-Now you should be able to start the deamon and enjoy!
+Now you should be able to start the daemon and enjoy!
 
 ```
 service flaresolverr start
