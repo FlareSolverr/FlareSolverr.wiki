@@ -130,13 +130,26 @@ cp /usr/local/bin/chromedriver /app/chromedriver.exe
 chmod 777 /app/chromedriver.exe
 ```
 
-### 7.3. Linux compatibility
+### 7.2. Linux compatibility
 Those things are required for Linux compatibility.
 
 ```
+rm -rf ./dist/package/flaresolverr/chrome/*
 cp /usr/local/bin/chrome ./dist/package/flaresolverr/_internal/chrome/chrome
-# There may be a bug with the Linux compatibility package installed earlier.
-# The libc.so.7 file did not exist so we create the file with a symlink from an existing file.
+
+#showing the ELF mark on the file
+brandelf ./dist/package/flaresolverr/flaresolverr
+
+#change the ELF mark on the file (if is not 'Linux')
+brandelf -t Linux ./dist/package/flaresolverr/flaresolverr
+
+#showing the result of the change
+brandelf ./dist/package/flaresolverr/flaresolverr
+
+
+# seems to be a a bug of the Linux compatibility package installed earlier the file did not exist, created the file with
+# a symlink with a existing symlink in the hope it will be easier to find than the real file
+
 ln -s /compat/linux/usr/lib64/libc.so.6 /compat/linux/usr/lib64/libc.so.7
 ```
 
@@ -250,7 +263,7 @@ Those parameter will be loaded as variable env
 
 ex:
 ````
-sysrc flaresolverr_PORT="80"
+sysrc flaresolverr_PORT="8191"
 ````
 
 Now you should be able to start the daemon and enjoy!
