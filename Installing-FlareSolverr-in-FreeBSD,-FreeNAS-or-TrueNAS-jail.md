@@ -148,7 +148,6 @@ brandelf ./dist/package/flaresolverr/flaresolverr
 
 # There may be a bug with the Linux compatibility package installed earlier.
 # The libc.so.7 file did not exist so we create the file with a symlink from an existing file.
-
 ln -s /compat/linux/usr/lib64/libc.so.6 /compat/linux/usr/lib64/libc.so.7
 ```
 
