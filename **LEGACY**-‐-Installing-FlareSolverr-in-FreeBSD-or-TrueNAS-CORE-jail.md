@@ -1,3 +1,8 @@
+# These are legacy instructions, please use steps in [README](https://github.com/FlareSolverr/FlareSolverr#from-source-code-freebsdtruenas-core)
+
+---
+---
+
 These are instructions in order to get **FlareSolverr** configured and running at boot in a **FreeBSD** system or in a **FreeBSD** jail.
 - This tutorial was most recently used to install on a `FreeBSD 13.2-RELEASE-p9` jail in TrueNAS. 
 - All instructions consider that you will be using the **root** user to execute the commands and FlareSolverr will run with the flaresolverr user.
