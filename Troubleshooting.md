@@ -18,4 +18,4 @@
 
   * Make sure all relevant containers are on the `host` network.
 
-* If using FlareSolverr with Jackett or Prowlarr, add the public indexers `iDope`, `Mac Torrents Download` and `Torrent[CORE]`, and run a test search; you should see each request processed by FlareSolverr. If there's no request to FlareSolverr, ensure you have configured FlareSolverr correctly in [Jackett](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server) or [Prowlarr](https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers).
+* If using FlareSolverr with Jackett or Prowlarr, add the public indexers `iDope`, `Cinecalidad` and `Torrent[CORE]`, and run a test search; you should see each request processed by FlareSolverr. If there's no request to FlareSolverr, ensure you have configured FlareSolverr correctly in [Jackett](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server) or [Prowlarr](https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers).
