@@ -12,10 +12,8 @@
 
 * Disable/remove any `proxy` or `VPN` for FlareSolverr and the source of the requests (e.g. Jackett).
 
-* If using Docker:
+* Disable `IPv6` for the host, or if using Docker then for all relevant containers (e.g. FlareSolverr and Jackett).
 
-  * Disable `IPv6` for the host, or all relevant containers (e.g. FlareSolverr and Jackett).
-
-  * Make sure all relevant containers are on the `host` network.
+* If using Docker, make sure all relevant containers are on the `host` network.
 
 * If using FlareSolverr with Jackett or Prowlarr, add the public indexers `iDope` and `Torrent[CORE]`, and run a test search; you should see each request processed by FlareSolverr. If there's no request to FlareSolverr, ensure you have configured FlareSolverr correctly in [Jackett](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server) or [Prowlarr](https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers).
